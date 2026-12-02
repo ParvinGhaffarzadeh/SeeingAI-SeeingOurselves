@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Seeing AI, Seeing Ourselves</title>
-<meta name="description" content="Workshop 1: How Computers See. An interactive, no-code introduction to image classification, training data and AI mistakes for school pupils.">
+<meta name="description" content="Seeing AI, Seeing Ourselves: a school outreach workshop series exploring how AI sees, learns and gets things wrong. Interactive, no-code demos for pupils aged 12–14.">
 <meta property="og:title" content="Seeing AI, Seeing Ourselves">
-<meta property="og:description" content="Workshop 1: How Computers See. Train and test a cup-or-bottle image classifier in your browser, no coding needed.">
-<meta property="og:image" content="https://parvinghaffarzadeh.github.io/SeeingAI-SeeingOurselves/assets/badge-480.webp">
+<meta property="og:description" content="A school outreach workshop series from the University of Hull. Interactive, no-code AI demos for pupils aged 12–14.">
+<meta property="og:image" content="https://parvinghaffarzadeh.github.io/seeingai-seeingourselves/assets/badge-480.webp">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,21 +133,35 @@ footer p+p{margin-top:8px}
 footer a{color:#ffda5a}
 .skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:8px 12px;border-radius:8px;z-index:10}
 .skip:focus{left:12px}
+.topnav{background:var(--navy);color:#fff;font-weight:800;font-size:15px}
+.topnav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.topnav a{color:#fff;text-decoration:none}.topnav a[aria-current]{color:#ffda5a}.topnav .home{margin-right:auto}
+
+.ws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.ws{grid-template-columns:minmax(0,1fr)}}
+.w{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+a.w:hover{transform:translateY(-3px);border-color:var(--purple)}
+.w .num{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--purple)}
+.w h3{font-size:26px}.w p{color:var(--muted);font-size:16px}
+.w .go{margin-top:auto;font-weight:800;color:var(--purple)}
+.w.soon{border-style:dashed;background:transparent}
+.dates{font-size:14px;font-weight:800;color:var(--ink)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<nav class="topnav" aria-label="Workshops"><div class="wrap"><a class="home" href="./" aria-current="page">Seeing AI, Seeing Ourselves</a><a href="workshop1/">Workshop 1</a><a href="workshop2/">Workshop 2</a></div></nav>
 
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">School outreach workshop · Ages 12–14</div>
+      <div class="eyebrow">School outreach workshop series · Ages 12–14</div>
       <h1>Seeing AI, <span class="hl">Seeing Ourselves</span></h1>
-      <p class="sub">Workshop 1: How Computers See</p>
-      <p class="lead">An interactive introduction to image classification, training data and AI mistakes. Pupils train a small AI to tell cups from bottles, then find out what it really learned. No coding required.</p>
+      <p class="sub">How does AI see, learn and get things wrong?</p>
+      <p class="lead">A series of hands-on workshops that help school pupils explore artificial intelligence through interactive demos and discussion. Pupils train, test and audit small AI systems in the browser, then think about the people affected by technology. No coding required.</p>
       <div class="ctas">
-        <a class="btn primary" href="Seeing_AI_Workshop1_Live_Demo.html">Open the live demo →</a>
-        <a class="btn secondary" href="Seeing_AI_Workshop1_Live_Demo.html" download>Download for offline use</a>
+        <a class="btn primary" href="workshop2/">Workshop 2: When AI Gets It Wrong →</a>
+        <a class="btn secondary" href="workshop1/">Workshop 1: How Computers See</a>
       </div>
       <div class="chips" aria-label="Demo features">
         <span class="chip">Works offline</span><span class="chip">No account</span><span class="chip">No webcam</span><span class="chip">No pupil photos</span>
@@ -162,117 +176,33 @@ footer a{color:#ffda5a}
   <section class="message" aria-labelledby="h-msg">
     <div class="wrap">
       <blockquote id="h-msg">AI is not just about writing code. <span>It is about recognising patterns, asking questions, testing ideas and thinking about the people affected by technology.</span></blockquote>
-      <p><b>Seeing AI, Seeing Ourselves</b> is an outreach workshop series that helps school pupils explore artificial intelligence through accessible activities and discussion. Workshop 1, <b>How Computers See</b>, introduces how image classifiers learn from labelled examples, make predictions and sometimes get things wrong.</p>
+      <p>Each workshop builds on the one before. Pupils first learn how an image classifier learns from labelled examples, then investigate who an AI works well for and who it might miss, and finally design fairer AI themselves.</p>
     </div>
   </section>
 
-  <section aria-labelledby="h-explore">
+  <section aria-labelledby="h-ws">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow">In the demo</div>
-        <h2 id="h-explore">What pupils can explore</h2>
+        <div class="eyebrow">The series</div>
+        <h2 id="h-ws">Workshops</h2>
       </div>
-      <div class="grid3">
-        <div class="card"><div class="tag t1" aria-hidden="true">1</div><h3>Collect and label</h3><p>See how each example is given the label <i>cup</i> or <i>bottle</i>.</p></div>
-        <div class="card"><div class="tag t2" aria-hidden="true">2</div><h3>Training versus testing</h3><p>Learn why a model must be tested on pictures it has never seen.</p></div>
-        <div class="card"><div class="tag t3" aria-hidden="true">3</div><h3>The wrong clue</h3><p>Compare Dataset A, where backgrounds match the labels, with the more varied Dataset B.</p></div>
-        <div class="card"><div class="tag t4" aria-hidden="true">4</div><h3>Improve the training set</h3><p>Add, remove or deliberately mislabel pictures and watch how the results change.</p></div>
-        <div class="card"><div class="tag t5" aria-hidden="true">5</div><h3>Unfamiliar objects</h3><p>Try an apple or a vase, and discuss why a two-label model can never answer “neither”.</p></div>
-        <div class="card"><div class="tag t6" aria-hidden="true">6</div><h3>One change at a time</h3><p>Experiment with angle, colour, background, size and lighting, and record each result.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-seq" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">For teachers</div>
-        <h2 id="h-seq">Suggested classroom sequence</h2>
-      </div>
-      <ol class="steps">
-        <li><b>Predict</b><q>What do you think the AI will say?</q></li>
-        <li><b>Train</b><q>Which examples have we shown it?</q></li>
-        <li><b>Test</b><q>Did it get this new picture right?</q></li>
-        <li><b>Investigate</b><q>Did it learn the object, or a misleading clue?</q></li>
-        <li><b>Improve</b><q>What different training examples would help?</q></li>
-      </ol>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-how" style="background:var(--panel);border-block:1.5px solid var(--line)">
-    <div class="wrap how">
-      <div class="how-text">
-        <div class="eyebrow">Under the bonnet</div>
-        <h2 id="h-how">How the demo works</h2>
-        <p>This is a <b>simplified educational classifier</b>, not a production computer-vision system. Each prepared picture is shrunk to <b>16 × 16 coloured pixels</b>. For a new picture, the classifier finds the <b>five most similar training pictures</b> and lets their labels vote for <i>cup</i> or <i>bottle</i>.</p>
-        <p class="note">The five votes show how the decision was made. They are not a percentage of how sure the model is.</p>
-        <p>Predictions change when the training examples change. The demo is there to start a discussion, not to show how accurate or fair real-world AI systems are.</p>
-      </div>
-      <div class="pixels" aria-label="Illustration: a picture becomes 16 by 16 pixels, then five similar pictures vote">
-        <div class="pixrow">
-          <canvas id="full" width="112" height="112" role="img" aria-label="A cup on a cream background"></canvas>
-          <span class="arrow" aria-hidden="true">→</span>
-          <canvas id="pix" width="16" height="16" role="img" aria-label="The same picture as 16 by 16 pixels"></canvas>
-        </div>
-        <p class="caption">What the computer gets: 256 coloured squares.</p>
-        <div class="votes" aria-label="Four bottle votes and one cup vote">
-          <span class="vote b">B</span><span class="vote b">B</span><span class="vote b">B</span><span class="vote b">B</span><span class="vote c">C</span>
-        </div>
-        <p class="caption">Trained on Dataset A, the five most similar pictures vote 4 to 1 for <b style="color:var(--bottle)">bottle</b>: they share the cream background, not the shape.</p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-run">
-    <div class="wrap run">
-      <div>
-        <div class="section-head">
-          <div class="eyebrow">Get started</div>
-          <h2 id="h-run">Run it in the classroom</h2>
-        </div>
-        <ol>
-          <li><a href="Seeing_AI_Workshop1_Live_Demo.html">Open the demo</a> in Chrome, Edge, Firefox or Safari, or <a href="Seeing_AI_Workshop1_Live_Demo.html" download>download it</a> and double-click the file.</li>
-          <li>Choose <b>Dataset A</b> or <b>Dataset B</b>, then click <b>Train the model</b>.</li>
-          <li>Select a new test picture, predict what the model will say, then click <b>Run the model</b>.</li>
-          <li>Use <b>Make a challenge</b> to change the angle, background, size or lighting, and <b>Test log</b> to compare results.</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Works without the internet</h3>
-        <p>The demo is a single file. Once downloaded, it runs with no internet connection, account, webcam, pupil photographs or uploads, so it suits school networks.</p>
-        <div class="offline"><span class="chip">Single HTML file</span><span class="chip">About 300 KB</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-forms" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Workshop 1 feedback</div>
-        <h2 id="h-forms">Feedback forms</h2>
-        <p class="lead">Pupils can scan the code from the projector or click the link on a lab computer.</p>
-      </div>
-      <div class="forms">
-        <div class="form">
-          <div class="when">Pupils · Start of the session</div>
-          <h3>Beginning questionnaire</h3>
-          <p>A short questionnaire before the main activities.</p>
-          <div class="qr"><img src="assets/qr/form-beginning.svg" alt="QR code for the beginning questionnaire"></div>
-          <a class="btn secondary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=l4EKSYN7EE-JuYMYm-ODXkA9jNL4Vy9IrsQnvaSGLdVUNDNFTVBVVVhGOVBEV0JZQTBMTFNBNU5CWi4u" target="_blank" rel="noopener">Open the form</a>
-        </div>
-        <div class="form">
-          <div class="when">Pupils · End of the session</div>
-          <h3>End questionnaire</h3>
-          <p>Pupils share their experience and feedback at the end.</p>
-          <div class="qr"><img src="assets/qr/form-end.svg" alt="QR code for the end questionnaire"></div>
-          <a class="btn secondary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=l4EKSYN7EE-JuYMYm-ODXkA9jNL4Vy9IrsQnvaSGLdVUMlJCUTVRSjhBWDA3TE1CWFdQUFROQTdEWi4u" target="_blank" rel="noopener">Open the form</a>
-        </div>
-        <div class="form">
-          <div class="when">Teachers · After the workshop</div>
-          <h3>Teacher feedback</h3>
-          <p>Feedback on the content, delivery and pupils’ engagement.</p>
-          <div class="qr"><img src="assets/qr/form-teacher.svg" alt="QR code for the teacher feedback form"></div>
-          <a class="btn secondary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=l4EKSYN7EE-JuYMYm-ODXkA9jNL4Vy9IrsQnvaSGLdVUNklZWjIyOUgzVlU5QkpNS1JFMU43OERTRS4u" target="_blank" rel="noopener">Open the form</a>
+      <div class="ws">
+        <a class="w" href="workshop1/">
+          <span class="num">Workshop 1 · November 2026</span>
+          <h3>How Computers See</h3>
+          <p>Train a small AI to tell cups from bottles, test it on new pictures, and find out whether it learned the object or a misleading clue.</p>
+          <span class="go">Open Workshop 1 →</span>
+        </a>
+        <a class="w" href="workshop2/">
+          <span class="num">Workshop 2 · December 2026</span>
+          <h3>When AI Gets It Wrong</h3>
+          <p>Audit a recycling robot whose good score hides a pattern of failure, and investigate how a picture generator can turn a pattern into a stereotype.</p>
+          <span class="go">Open Workshop 2 →</span>
+        </a>
+        <div class="w soon">
+          <span class="num">Workshop 3 · January 2027</span>
+          <h3>Coming soon</h3>
+          <p>Can we design AI that is fairer and easy to challenge? Held at the University of Hull.</p>
         </div>
       </div>
     </div>
@@ -285,8 +215,8 @@ footer a{color:#ffda5a}
         <h2 id="h-safe">Privacy and safe use</h2>
       </div>
       <div class="safe">
-        <div class="card"><h3>No personal data</h3><p>The demo uses prepared illustrations of objects. No pupil photos, names, webcam streams or personal information are needed. Activities involving pupils, consent or feedback should follow the school’s and university’s safeguarding, data-protection and research-ethics arrangements.</p></div>
-        <div class="card"><h3>An educational demonstration</h3><p>This is not a validated AI product. The exercise is not evidence of the fairness or accuracy of real-world image-recognition systems.</p></div>
+        <div class="card"><h3>No personal data</h3><p>All demos use prepared illustrations of objects or made-up characters. No pupil photos, names, webcam streams or personal information are needed. Activities involving pupils, consent or feedback follow the school’s and university’s safeguarding, data-protection and research-ethics arrangements.</p></div>
+        <div class="card"><h3>Educational demonstrations</h3><p>These are simplified classroom demos, not validated AI products. They are not evidence of the fairness or accuracy of real-world AI systems.</p></div>
       </div>
     </div>
   </section>
@@ -302,21 +232,5 @@ footer a{color:#ffda5a}
     </div>
   </div>
 </footer>
-
-<script>
-// Small illustration: draw a cup on cream, then show it as 16 x 16 pixels.
-(function(){
-  var full=document.getElementById('full'), pix=document.getElementById('pix');
-  if(!full||!full.getContext) return;
-  var c=full.getContext('2d'); c.scale(112/100,112/100);
-  c.fillStyle='#f1e3c2'; c.fillRect(0,0,100,100);
-  c.translate(50,52); c.lineJoin='round';
-  c.beginPath(); c.ellipse(20,-2,11,12,0,0,Math.PI*2); c.lineWidth=7; c.strokeStyle='#7a3f12'; c.stroke(); c.lineWidth=4; c.strokeStyle='#e8853a'; c.stroke();
-  c.lineWidth=2.4; c.strokeStyle='#7a3f12';
-  c.beginPath(); c.moveTo(-22,-22); c.lineTo(22,-22); c.lineTo(17,24); c.quadraticCurveTo(0,28,-17,24); c.closePath(); c.fillStyle='#e8853a'; c.fill(); c.stroke();
-  c.beginPath(); c.ellipse(0,-22,22,5,0,0,Math.PI*2); c.fillStyle='#b5622a'; c.fill(); c.stroke();
-  var p=pix.getContext('2d'); p.imageSmoothingEnabled=true; p.drawImage(full,0,0,16,16);
-})();
-</script>
 </body>
 </html>

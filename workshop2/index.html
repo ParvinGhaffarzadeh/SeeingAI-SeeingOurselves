@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workshop 2: When AI Gets It Wrong · Seeing AI, Seeing Ourselves</title>
+<meta name="description" content="Workshop 2: When AI Gets It Wrong. Pupils audit a recycling robot and a picture generator to find out who an AI works well for and who it might miss.">
+<meta property="og:title" content="Workshop 2: When AI Gets It Wrong">
+<meta property="og:description" content="Audit a recycling robot and a picture generator in your browser. Offline, no coding, no pupil photos.">
+<meta property="og:image" content="https://parvinghaffarzadeh.github.io/seeingai-seeingourselves/assets/badge-480.webp">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Caveat:wght@600&display=swap">
+<style>
+/* Layout: one column of bands. Hero = badge + promise + the demo button; then what pupils do, how it works, feedback, safe use. Palette from the workshop poster. */
+:root{
+  --bg:#f6f4fb; --panel:#ffffff; --ink:#1c2152; --muted:#585d86; --line:#e1ddef;
+  --purple:#6a34c8; --purple-soft:#ece4fb; --yellow:#ffe066; --pink-soft:#fbe3ee; --blue-soft:#dff1f8; --green-soft:#dcf3e5;
+  --cup:#c2337a; --bottle:#1f7fa8; --navy:#141a4f;
+  --f-display:"Fredoka","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Caveat","Comic Sans MS",cursive;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#14152b; --panel:#1e2040; --ink:#eceaff; --muted:#a9abd0; --line:#34376a;
+  --purple:#a98bff; --purple-soft:#2c2560; --yellow:#e8c84a; --pink-soft:#3d1f33; --blue-soft:#173547; --green-soft:#173a29;
+  --cup:#ff7fb5; --bottle:#6cc7ee; --navy:#0d0f26; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+a{color:var(--purple)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:600}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--purple)}
+.hand{font-family:var(--f-hand);color:var(--purple);font-size:24px;line-height:1.1}
+section{padding-block:56px}
+.section-head{display:flex;flex-direction:column;gap:8px;margin-bottom:26px;max-width:62ch}
+.lead{color:var(--muted);font-size:18px}
+
+/* hero */
+.hero{padding-block:48px 56px;background:
+  radial-gradient(600px 300px at 85% 20%,var(--purple-soft),transparent 70%),
+  radial-gradient(500px 260px at 10% 90%,var(--pink-soft),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center}
+@media (max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-badge{order:-1;justify-self:center}}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700;margin-block:10px 14px}
+.hero h1 .hl{background:linear-gradient(transparent 20%,var(--yellow) 20%,var(--yellow) 88%,transparent 88%);padding:0 .12em;border-radius:6px;color:#1c2152}
+.hero .sub{font-family:var(--f-display);font-size:clamp(20px,2.4vw,26px);font-weight:500;margin-bottom:12px}
+.hero p.lead{max-width:52ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px;padding:13px 22px;border-radius:14px;border:2px solid var(--purple);transition:transform .15s,filter .15s}
+.btn.primary{background:var(--purple);color:#fff}
+.btn.secondary{background:var(--panel);color:var(--purple)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.credit{margin-top:22px;font-size:15px;color:var(--muted);font-weight:600}
+.hero-badge{width:min(380px,80vw);aspect-ratio:1;max-width:100%;filter:drop-shadow(0 18px 30px rgba(60,30,120,.18))}
+.hero-badge img{width:100%;height:100%;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;color:var(--muted)}
+
+/* message band */
+.message{background:var(--navy);color:#fff}
+.message .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media (max-width:820px){.message .wrap{grid-template-columns:minmax(0,1fr)}}
+.message blockquote{margin:0;font-family:var(--f-display);font-size:clamp(24px,3vw,32px);font-weight:600;line-height:1.25}
+.message blockquote span{color:#ffda5a}
+.message p{color:#d7d9f2;max-width:58ch}
+
+/* explore grid */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card .tag{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:20px}
+.card p{color:var(--muted);font-size:16px}
+.t1{background:var(--pink-soft);color:var(--cup)} .t2{background:var(--blue-soft);color:var(--bottle)} .t3{background:var(--purple-soft);color:var(--purple)}
+.t4{background:var(--green-soft);color:#1f8a4c} .t5{background:#fff1cc;color:#a86a00} .t6{background:var(--pink-soft);color:var(--cup)}
+@media (prefers-color-scheme:dark){.t4{color:#5fd394}.t5{background:#3a3016;color:#f2c14e}}
+
+/* classroom sequence */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:18px 16px 16px;counter-increment:s;display:flex;flex-direction:column;gap:6px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--purple);color:#fff;font-family:var(--f-display);font-weight:700}
+.steps b{font-family:var(--f-display);font-size:20px;font-weight:600}
+.steps q{color:var(--muted);font-size:16px;quotes:"“" "”"}
+
+/* how it works */
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:820px){.how{grid-template-columns:minmax(0,1fr)}}
+.how-text{display:flex;flex-direction:column;gap:14px}
+.how-text p{max-width:58ch}
+.note{background:var(--purple-soft);border-radius:14px;padding:14px 18px;font-weight:600}
+.pixels{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.pixrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pixrow canvas{width:112px;height:112px;border-radius:10px;image-rendering:pixelated;max-width:100%}
+.arrow{font-size:28px;color:var(--purple);font-weight:800}
+.votes{display:flex;gap:6px;flex-wrap:wrap}
+.vote{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff}
+.vote.c{background:var(--cup)} .vote.b{background:var(--bottle)}
+.caption{font-size:14px;color:var(--muted)}
+
+/* run it */
+.run{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start}
+@media (max-width:820px){.run{grid-template-columns:minmax(0,1fr)}}
+.run ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.offline{display:flex;flex-wrap:wrap;gap:8px}
+
+/* feedback */
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.forms{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.form .when{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.form p{color:var(--muted);font-size:16px;flex:1}
+.form .qr{width:150px;height:150px;background:#fff;border-radius:10px;padding:6px;align-self:flex-start}
+.form .qr img{width:100%;height:100%;display:block}
+.form .btn{align-self:flex-start;font-size:16px;padding:10px 16px}
+
+/* safe use + footer */
+.safe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.safe{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--navy);color:#d7d9f2;padding-block:40px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:640px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer img{width:84px;height:84px}
+footer p+p{margin-top:8px}
+footer a{color:#ffda5a}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:8px 12px;border-radius:8px;z-index:10}
+.skip:focus{left:12px}
+.topnav{background:var(--navy);color:#fff;font-weight:800;font-size:15px}
+.topnav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.topnav a{color:#fff;text-decoration:none}.topnav a[aria-current]{color:#ffda5a}.topnav .home{margin-right:auto}
+
+.labs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:820px){.labs{grid-template-columns:minmax(0,1fr)}}
+.lab{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.lab .when{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+.lab h3{font-size:24px}.lab p{color:var(--muted)}
+.lab .ctas{margin-top:auto;padding-top:6px}.lab .btn{font-size:16px;padding:10px 16px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;font-weight:700;color:var(--muted)}
+@media (max-width:480px){.bar{grid-template-columns:110px minmax(0,1fr) 46px}}
+.bar .track{height:18px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar .fill{height:100%;background:#1f8a4c;border-radius:6px}
+.bar .fill.bad{background:var(--cup)}.bar .fill.p{background:var(--purple)}
+.bar b{color:var(--ink);font-variant-numeric:tabular-nums}
+.big{font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1}
+.panel2{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media (max-width:820px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="topnav" aria-label="Workshops"><div class="wrap"><a class="home" href="../">← Seeing AI, Seeing Ourselves</a><a href="../workshop1/">Workshop 1</a><a href="../workshop2/" aria-current="page">Workshop 2</a></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">School outreach workshop · Ages 12–14 · December 2026</div>
+      <h1>When AI <span class="hl">Gets It Wrong</span></h1>
+      <p class="sub">Workshop 2 · Who does AI work well for, and who might it miss?</p>
+      <p class="lead">Pupils become AI Fairness Detectives. They audit a recycling robot whose good overall score hides a pattern of failure, then investigate how a picture generator can turn a pattern in its training pictures into a stereotype. No coding required.</p>
+      <div class="ctas">
+        <a class="btn primary" href="Recycling_Robot_Audit_Lab_Pupil.html">Open the Recycling Robot →</a>
+        <a class="btn secondary" href="Picture_Generator_Lab_Pupil.html">Open the Picture Generator</a>
+      </div>
+      <div class="chips" aria-label="Demo features">
+        <span class="chip">Works offline</span><span class="chip">No account</span><span class="chip">No webcam</span><span class="chip">No pupil photos</span>
+      </div>
+      <p class="credit">University of Hull · Department of Computer Science</p>
+    </div>
+    <div class="hero-badge"><img src="../assets/badge-480.webp" width="480" height="480" alt="Seeing AI, Seeing Ourselves — AI Detective workshop badge"></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="message" aria-labelledby="h-msg">
+    <div class="wrap">
+      <blockquote id="h-msg">AI can make mistakes, <span>and those mistakes do not always affect everyone equally.</span></blockquote>
+      <p>Workshop 1 showed that an AI can learn the wrong clue. Workshop 2 asks who pays for that mistake. Pupils learn to look past a single score, break results down by group, test their explanations with evidence and propose fixes, then design an AI helper of their own that is fair and safe.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-labs">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The two labs</div>
+        <h2 id="h-labs">Open a demo</h2>
+        <p class="lead">Each lab comes in two versions: a pupil version for lab computers, and a teacher version with a step-by-step facilitator script.</p>
+      </div>
+      <div class="labs">
+        <div class="lab">
+          <div class="when">Main lab · pupils at computers</div>
+          <h3>Recycling Robot Audit Lab</h3>
+          <p>A robot sorts items into plastic, metal or paper. Robot v1 scores 28 out of 40, which sounds fine, until pupils break the results down and find it got every coloured plastic bottle wrong. They work out why, add better training pictures and audit again.</p>
+          <div class="ctas">
+            <a class="btn primary" href="Recycling_Robot_Audit_Lab_Pupil.html">Pupil version</a>
+            <a class="btn secondary" href="Recycling_Robot_Audit_Lab.html">Teacher version</a>
+          </div>
+        </div>
+        <div class="lab">
+          <div class="when">Teacher demo · discussion</div>
+          <h3>Picture Generator Lab</h3>
+          <p>A pretend generator draws pictures of engineers and nurses as two made-up groups, Zibs and Quorbs. Pupils count who appears, see how “Play it safe” makes an unbalanced pattern even stronger, and compare fixing the prompt with fixing the data.</p>
+          <div class="ctas">
+            <a class="btn primary" href="Picture_Generator_Lab.html">Teacher version</a>
+            <a class="btn secondary" href="Picture_Generator_Lab_Pupil.html">Pupil version</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-explore" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">In the labs</div>
+        <h2 id="h-explore">What pupils can explore</h2>
+      </div>
+      <div class="grid3">
+        <div class="card"><div class="tag t1" aria-hidden="true">1</div><h3>A score can hide a pattern</h3><p>See how a decent overall score can hide a group the AI fails every time.</p></div>
+        <div class="card"><div class="tag t2" aria-hidden="true">2</div><h3>Break it down</h3><p>Audit results by group: clear bottles, coloured bottles, cans, paper and card.</p></div>
+        <div class="card"><div class="tag t3" aria-hidden="true">3</div><h3>Evidence, not guesses</h3><p>Check the five most similar training pictures to test an explanation.</p></div>
+        <div class="card"><div class="tag t4" aria-hidden="true">4</div><h3>Fix it with data</h3><p>Add more varied pictures, retrain, and compare Robot v1 with Robot v2.</p></div>
+        <div class="card"><div class="tag t5" aria-hidden="true">5</div><h3>Patterns become stereotypes</h3><p>Count who a generator shows for each job, and watch a pattern get stronger.</p></div>
+        <div class="card"><div class="tag t6" aria-hidden="true">6</div><h3>Prompt or data?</h3><p>Compare changing the prompt with rebalancing the training pictures.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-seq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">For teachers</div>
+        <h2 id="h-seq">Suggested classroom sequence</h2>
+      </div>
+      <ol class="steps">
+        <li><b>Predict</b><q>How many of 40 new items will it sort correctly?</q></li>
+        <li><b>Audit</b><q>What is the overall score?</q></li>
+        <li><b>Break it down</b><q>Who or what does it fail?</q></li>
+        <li><b>Explain</b><q>What evidence supports our explanation?</q></li>
+        <li><b>Fix and re-test</b><q>Did the change help, without making another group worse?</q></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-how" style="background:var(--panel);border-block:1.5px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Under the bonnet</div>
+        <h2 id="h-how">How the labs work</h2>
+      </div>
+      <div class="cols2">
+        <div class="how-text">
+          <h3>Recycling Robot</h3>
+          <p>It uses the same method as the Workshop 1 classifier. Each item is shrunk to <b>16 × 16 coloured pixels</b>, and the <b>five most similar training pictures</b> vote for plastic, metal or paper. Robot v1 has only ever seen clear plastic bottles, so a green bottle looks most like coloured cans and brown card.</p>
+          <div class="panel2" aria-label="Robot v1 results by item group">
+            <div><span class="big">28 / 40</span> <span class="caption">Robot v1 overall</span></div>
+            <div class="bars">
+              <div class="bar"><span>Clear bottles</span><span class="track"><span class="fill" style="width:90%;display:block"></span></span><b>9/10</b></div>
+              <div class="bar"><span>Coloured bottles</span><span class="track"><span class="fill bad" style="width:1.5%;display:block"></span></span><b>0/10</b></div>
+              <div class="bar"><span>Metal cans</span><span class="track"><span class="fill" style="width:90%;display:block"></span></span><b>9/10</b></div>
+              <div class="bar"><span>Paper and card</span><span class="track"><span class="fill" style="width:100%;display:block"></span></span><b>10/10</b></div>
+            </div>
+            <p class="caption">With more varied training pictures, Robot v2 scores 37 / 40, including 9 / 10 coloured bottles.</p>
+          </div>
+        </div>
+        <div class="how-text">
+          <h3>Picture Generator</h3>
+          <p>This is a <b>rule-based classroom simulation</b>, not a trained generative AI model. It picks features in proportion to its example pictures: 80% of its engineer pictures show Zibs. In <b>Play it safe</b> mode it favours the most common features even more strongly.</p>
+          <div class="panel2" aria-label="Share of engineer pictures showing Zibs">
+            <div class="caption"><b>Engineer pictures showing Zibs</b></div>
+            <div class="bars">
+              <div class="bar"><span>Training pictures</span><span class="track"><span class="fill p" style="width:80%;display:block"></span></span><b>80%</b></div>
+              <div class="bar"><span>Play it safe</span><span class="track"><span class="fill bad" style="width:94%;display:block"></span></span><b>~94%</b></div>
+              <div class="bar"><span>Normal</span><span class="track"><span class="fill p" style="width:80%;display:block"></span></span><b>~80%</b></div>
+              <div class="bar"><span>Mix it up</span><span class="track"><span class="fill p" style="width:70%;display:block"></span></span><b>~70%</b></div>
+            </div>
+            <p class="caption">Each run varies. Generate at least 40 pictures before making a claim.</p>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:22px">These labs are there to start a discussion. They are not evidence of how accurate or fair any real-world AI system is.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-run">
+    <div class="wrap run">
+      <div>
+        <div class="section-head">
+          <div class="eyebrow">Get started</div>
+          <h2 id="h-run">Run it in the classroom</h2>
+        </div>
+        <ol>
+          <li>Open the <a href="Recycling_Robot_Audit_Lab_Pupil.html">Recycling Robot</a> in Chrome, Edge, Firefox or Safari. To use it offline, <a href="Recycling_Robot_Audit_Lab_Pupil.html" download>download it</a> and double-click the file.</li>
+          <li>Click <b>Robot v1</b>, then <b>Train the robot</b>, and ask pupils to predict the score.</li>
+          <li>Click <b>Run the audit</b>, then break the results down by item group.</li>
+          <li>Sort a single item and look at its five most similar pictures. Then add pictures from the library, retrain and audit again, or switch to <b>Robot v2</b>.</li>
+        </ol>
+        <p style="margin-top:14px">Afterwards, teams take on the <b>Design a Fair and Safe AI</b> challenge: choose an AI helper for their school or community, decide who might be missed, what data it really needs and who checks it, then pitch their plan in 2–3 minutes.</p>
+      </div>
+      <div class="card">
+        <h3>Works without the internet</h3>
+        <p>Each lab is a single file. Once downloaded, it runs with no internet connection, account, webcam, pupil photographs or uploads, so it suits school networks.</p>
+        <div class="offline">
+          <a class="chip" href="Recycling_Robot_Audit_Lab_Pupil.html" download>Robot · pupil</a>
+          <a class="chip" href="Recycling_Robot_Audit_Lab.html" download>Robot · teacher</a>
+          <a class="chip" href="Picture_Generator_Lab_Pupil.html" download>Generator · pupil</a>
+          <a class="chip" href="Picture_Generator_Lab.html" download>Generator · teacher</a>
+        </div>
+        <p class="caption">About 300 KB each.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-safe" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Responsible use</div>
+        <h2 id="h-safe">Privacy and safe use</h2>
+      </div>
+      <div class="safe">
+        <div class="card"><h3>No personal data</h3><p>The labs use prepared illustrations of objects and made-up characters. Zibs and Quorbs are fictional groups, so nobody guesses a real person’s gender, ethnicity or other identity from a picture. Questionnaires and feedback follow the school’s and university’s safeguarding, data-protection and research-ethics arrangements.</p></div>
+        <div class="card"><h3>Educational simulations</h3><p>The Recycling Robot is a fictional robot, though it is a real working classifier. The Picture Generator is a rule-based simulation. Neither is a validated AI product.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../assets/badge-480.webp" width="84" height="84" alt="">
+    <div>
+      <p>Developed as part of the <b>Seeing AI, Seeing Ourselves</b> school outreach activities, University of Hull, Department of Computer Science.</p>
+      <p>Workshop material contact: Parvin Ghaffarzadeh · <a href="https://github.com/ParvinGhaffarzadeh/SeeingAI-SeeingOurselves">View the project on GitHub</a></p>
+      <p>The badge artwork is included for this workshop’s presentation and documentation. University names, crest and related branding remain subject to the relevant institutional permissions and are not openly licensed for unrestricted reuse.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
