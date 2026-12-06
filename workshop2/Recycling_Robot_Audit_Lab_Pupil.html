@@ -370,7 +370,7 @@ const AUD = Object.fromEntries(AUDIT.map(t => [t.id, t]));
 function drawBench() {
   const g = $("bench"); g.innerHTML = "";
   FEATURED.forEach(id => { const t = AUD[id], b = document.createElement("button"); b.className = "card" + (state.sel === id ? " sel" : "");
-    b.appendChild(RR.render(t, 140)); b.insertAdjacentHTML("beforeend", `<span>${RR.describe(t)}</span>`);
+    b.appendChild(RR.render(t, 140)); b.insertAdjacentHTML("beforeend", `<span>Item ${FEATURED.indexOf(id) + 1}</span>`);
     const r = state.lastSort[id]; if (r) { const ok = r === RR.label(t); b.insertAdjacentHTML("beforeend", `<span class="res ${ok ? "ok" : "no"}">said ${r} ${ok ? "✓" : "✗"}</span>`); }
     b.onclick = () => { state.sel = id; state.revealed = false; drawBench(); drawStage(); }; g.appendChild(b); });
 }
@@ -382,7 +382,7 @@ function drawStage() {
   const pix = document.createElement("div"); pix.className = "pix"; const pc = document.createElement("canvas"); pc.width = pc.height = 16; pc.getContext("2d").drawImage(RR.pixels(s), 0, 0); pix.appendChild(pc);
   pix.insertAdjacentHTML("beforeend", "<p><b>What the robot gets:</b> 256 coloured squares.</p>"); left.appendChild(pix); wrap.appendChild(left);
   const body = document.createElement("div"); body.className = "stage-body";
-  body.insertAdjacentHTML("beforeend", `<div><div class="eyebrow">Test item</div><h3 style="font-size:20px">${RR.describe(s)}</h3></div>`);
+  body.insertAdjacentHTML("beforeend", `<div><div class="eyebrow">Test item</div><h3 style="font-size:20px">Item ${FEATURED.indexOf(state.sel) + 1}${state.revealed && classify(s) ? ": " + RR.describe(s) : ""}</h3></div>`);
   const r = classify(s), truth = RR.label(s);
   if (!r) body.insertAdjacentHTML("beforeend", `<div class="placeholder">${!state.model ? "Train the robot first (left side)." : "The training pictures changed. Press <b>Train the robot</b> again."}</div>`);
   else if (!state.revealed) {

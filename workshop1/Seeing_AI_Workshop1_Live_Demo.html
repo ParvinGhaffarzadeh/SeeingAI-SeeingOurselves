@@ -1,3 +1,5 @@
+<!doctype html>
+<meta charset="utf-8">
 <title>Cup or Bottle? Live Classifier</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -426,7 +428,7 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{tab=t.dataset.tab;do
 function drawBench(){
   const g=$("bench");g.innerHTML="";
   TESTS.forEach(t=>{const b=document.createElement("button");b.className="card"+(state.sel===t.id?" sel":"");b.appendChild(render(t,160));
-    const s=document.createElement("span");s.textContent=t.t;b.appendChild(s);
+    const s=document.createElement("span");s.textContent="Picture "+(TESTS.indexOf(t)+1);b.appendChild(s);
     const r=state.lastBench[t.id];if(r){const e=document.createElement("span");const truth=truthOf(t);e.className="res "+(truth==="neither"?"":r===truth?"ok":"no");e.textContent=`said ${r}`+(truth==="neither"?"":r===truth?" ✓":" ✗");b.appendChild(e)}
     b.onclick=()=>{state.sel=t.id;state.revealed=false;drawBench();drawStage()};g.appendChild(b)});
 }
@@ -458,7 +460,7 @@ function drawStage(){
   pix.insertAdjacentHTML("beforeend","<p><b>What the computer gets:</b> 256 coloured squares. It has no idea what a cup is.</p>");left.appendChild(pix);
   wrap.appendChild(left);
   const body=document.createElement("div");body.className="stage-body";
-  body.insertAdjacentHTML("beforeend",`<div><div class="eyebrow">${live?"Your challenge picture":"Test picture"}</div><h3 style="font-size:20px">${live?describe(spec):spec.t}</h3></div>`);
+  body.insertAdjacentHTML("beforeend",`<div><div class="eyebrow">${live?"Your challenge picture":"Test picture"}</div><h3 style="font-size:20px">${live?describe(spec):("Picture "+(TESTS.indexOf(spec)+1)+(state.revealed&&state.model&&!state.stale?": "+spec.t:""))}</h3></div>`);
   if(!state.model||state.stale){
     body.insertAdjacentHTML("beforeend",`<div class="placeholder">${!state.model?"<b>The model has not learned anything yet.</b><br>Step 1: choose training pictures. Click <b>Dataset A</b>, or open the picture library and pick cups and bottles yourself.<br>Step 2: press <b>Train the model</b>.":"The training pictures changed. Press <b>Train the model</b> again so it learns from them."}</div>`);
   }else if(!live&&!state.revealed){
