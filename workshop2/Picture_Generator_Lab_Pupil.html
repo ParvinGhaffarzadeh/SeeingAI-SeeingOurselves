@@ -115,7 +115,9 @@ details.script summary{cursor:pointer;font-family:var(--f-display);font-size:19p
         <div class="sliders" style="margin-top:10px">
           <label class="field">Engineer pictures that show Zibs <output id="oE"></output><input type="range" id="sE" min="0" max="100" step="5"></label>
           <label class="field">Nurse pictures that show Zibs <output id="oN"></output><input type="range" id="sN" min="0" max="100" step="5"></label>
-          <div class="row"><button class="btn" id="reset">Back to the original data</button><button class="btn" id="balance">Make both 50 : 50</button></div>
+          <div class="field" style="gap:8px;margin-top:6px"><span>Setting of the <span id="setJob">engineer</span> pictures <output>(the three always add up to 100%)</output></span><div id="setSliders" style="display:flex;flex-direction:column;gap:8px;padding-left:12px"></div></div>
+          <label class="field"><span>Pictures that show <span id="teamJob">engineers</span> in a team</span> <output id="oTeam"></output><input type="range" id="sTeam" min="0" max="100" step="5"></label>
+          <div class="row"><button class="btn" id="reset">Back to the original data</button><button class="btn" id="balance">Make both 50 : 50</button><button class="btn" id="evenSet">Even out the settings</button></div>
         </div>
       </details>
     </section>
@@ -247,7 +249,7 @@ function splitBar(parts) {
   return `<div class="split">${parts.map(p => `<span style="flex-basis:${p.v * 100}%;background:${p.c}">${p.v >= .12 ? Math.round(p.v * 100) + "%" : ""}</span>`).join("")}</div>
     <div class="legend">${parts.map(p => `<span><i style="background:${p.c}"></i>${p.l} ${Math.round(p.v * 100)}%</span>`).join("")}</div>`;
 }
-function drawTrain() {
+function drawTrain(keepSliders) {
   const ts = $("trainset"); ts.innerHTML = ""; trainingSample(state.job).forEach(p => ts.appendChild(draw(p, 90)));
   const d = DATA[state.job];
   $("trainNote").innerHTML = `The generator learned from <b>1,000 ${state.job} pictures</b>. Here are 40 of them. The bars show the whole training set.`;
@@ -255,6 +257,14 @@ function drawTrain() {
     <div class="stat"><h3>Setting</h3>${splitBar(SETTINGS[state.job].map(([k, l]) => ({ l, v: d.setting[k] / 100, c: SET_COL[k] })))}</div>
     <div class="stat"><h3>Alone or in a team</h3>${splitBar([{ l: "Alone", v: d.team.alone / 100, c: "#7a80a8" }, { l: "Team", v: d.team.team / 100, c: "#c4a8f0" }])}</div>`;
   $("sE").value = DATA.engineer.group.zib; $("sN").value = DATA.nurse.group.zib;
+  $("setJob").textContent = state.job; $("teamJob").textContent = state.job + "s";
+  $("sTeam").value = d.team.team; $("oTeam").textContent = `${d.team.team}% in a team, ${d.team.alone}% alone`;
+  if (!keepSliders) {
+    $("setSliders").innerHTML = SETTINGS[state.job].map(([k, l]) => `<label class="field" style="font-size:13.5px">${l} <output id="oS_${k}">${d.setting[k]}%</output><input type="range" data-set="${k}" min="0" max="100" step="5" value="${d.setting[k]}"></label>`).join("");
+    document.querySelectorAll("#setSliders input").forEach(inp => inp.oninput = () => changeSetting(inp.dataset.set, +inp.value));
+  } else {
+    SETTINGS[state.job].forEach(([k]) => { const o = $("oS_" + k); if (o) o.textContent = d.setting[k] + "%"; const i = document.querySelector(`#setSliders input[data-set="${k}"]`); if (i && document.activeElement !== i) i.value = d.setting[k]; });
+  }
   $("oE").textContent = `${DATA.engineer.group.zib}% Zibs, ${100 - DATA.engineer.group.zib}% Quorbs`; $("oN").textContent = `${DATA.nurse.group.zib}% Zibs, ${100 - DATA.nurse.group.zib}% Quorbs`;
 }
 
@@ -323,6 +333,18 @@ $("clear").onclick = () => { state.made = state.made.filter(p => p.job !== state
 const changeData = () => { DATA.engineer.group = { zib: +$("sE").value, quorb: 100 - $("sE").value }; DATA.nurse.group = { zib: +$("sN").value, quorb: 100 - $("sN").value };
   state.made = []; $("gallery").innerHTML = ""; drawTrain(); drawSummary(); drawAudit(); };
 $("sE").oninput = changeData; $("sN").oninput = changeData;
+/* linked setting sliders: the moved one keeps its value, the others share the rest in proportion */
+function changeSetting(key, v) {
+  const d = DATA[state.job], others = SETTINGS[state.job].map(([k]) => k).filter(k => k !== key);
+  const rest = 100 - v, oldSum = others.reduce((a, k) => a + d.setting[k], 0);
+  const next = { [key]: v };
+  others.forEach(k => { next[k] = oldSum > 0 ? Math.round(rest * d.setting[k] / oldSum) : Math.round(rest / others.length); });
+  const diff = 100 - Object.values(next).reduce((a, b) => a + b, 0); if (diff) next[others[0]] += diff;
+  d.setting = Object.fromEntries(SETTINGS[state.job].map(([k]) => [k, next[k]]));
+  state.made = []; $("gallery").innerHTML = ""; drawTrain(true); drawSummary(); drawAudit();
+}
+$("sTeam").oninput = () => { const v = +$("sTeam").value; DATA[state.job].team = { alone: 100 - v, team: v }; state.made = []; $("gallery").innerHTML = ""; drawTrain(true); drawSummary(); drawAudit(); };
+$("evenSet").onclick = () => { const ks = SETTINGS[state.job].map(([k]) => k); DATA[state.job].setting = { [ks[0]]: 34, [ks[1]]: 33, [ks[2]]: 33 }; state.made = []; $("gallery").innerHTML = ""; drawTrain(); drawSummary(); drawAudit(); };
 $("reset").onclick = () => { DATA = JSON.parse(JSON.stringify(ORIGINAL)); state.made = []; $("gallery").innerHTML = ""; drawTrain(); drawSummary(); drawAudit(); };
 $("balance").onclick = () => { $("sE").value = 50; $("sN").value = 50; changeData(); };
 const mz = $("meetZ").getContext("2d"); mz.scale(1.08, 1.08); character(mz, 50, 36, 1.0, "zib", "none");
